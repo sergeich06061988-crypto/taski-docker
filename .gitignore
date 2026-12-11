@@ -129,3 +129,4 @@ dmypy.json
 .pyre/
 
 frontend/node_modules
+ssh_key_base64.txt
