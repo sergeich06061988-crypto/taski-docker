@@ -8,10 +8,15 @@ SECRET_KEY = 'django-insecure-j_89af+30&&4qm*8z9_(^zz8p4-ho8z_m6ylm0s$h!-p@on1_^
 
 DEBUG = True
 
-ALLOWED_HOSTS = ast.literal_eval(os.getenv(
-    'ALLOWED_HOSTS',
-    '["localhost", "127.0.0.1", "84.201.156.29", "taski1988.hopto.org"]'
-))
+# ALLOWED_HOSTS = ast.literal_eval(os.getenv(
+#    'ALLOWED_HOSTS',
+#    '["localhost", "127.0.0.1", "84.201.156.29", "taski1988.hopto.org"]'
+#))
+_raw_hosts = os.getenv('ALLOWED_HOSTS', '["localhost", "127.0.0.1"]')
+try:
+    ALLOWED_HOSTS = ast.literal_eval(_raw_hosts)
+except (SyntaxError, ValueError):
+    ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(',') if h.strip()]
 
 
 # Application definition
